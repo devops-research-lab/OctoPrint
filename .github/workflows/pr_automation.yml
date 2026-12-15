@@ -1,16 +1,17 @@
-name: "Pull Request Automation"
+name: Pull Request Automation
 on:
-  pull_request_target:
-    types: ["opened", "synchronize", "reopened", "edited", "labeled", "unlabeled"]
-
+  push: null
 jobs:
-  pr-automation:
+  label:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/labeler@v3
-        with:
-          repo-token: "${{ secrets.GITHUB_TOKEN }}"
-
-      - uses: OctoPrint/actions/pr-validation@main
-        with:
-          repo-token: ${{ secrets.GITHUB_TOKEN }}
+    - uses: actions/labeler@v3
+      with:
+        repo-token: ${{ secrets.GITHUB_TOKEN }}
+  validate:
+    runs-on: ubuntu-latest
+    needs: label
+    steps:
+    - uses: OctoPrint/actions/pr-validation@main
+      with:
+        repo-token: ${{ secrets.GITHUB_TOKEN }}
